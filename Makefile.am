@@ -43,7 +43,7 @@ CPUS_NODE	:=
 endif
 
 MBOX_OFFSET	:= 0xfff8
-KERNEL_OFFSET	:= 0x80000
+KERNEL_OFFSET	:= $(shell $(top_srcdir)/kernel_offset.sh $(KERNEL_IMAGE))
 LD_SCRIPT	:= model.lds.S
 IMAGE		:= linux-system.axf
 
